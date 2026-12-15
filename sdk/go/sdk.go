@@ -17,7 +17,6 @@ import (
 	"sync/atomic"
 	"time"
 
-	httputil "github.com/RafaySystems/envmgr-pkgs/http"
 	slogmulti "github.com/samber/slog-multi"
 )
 
@@ -155,7 +154,6 @@ func NewFunctionSDK(opts ...SDKOption) (*FunctionSDK, error) {
 		healthInterval:  options.HealthInterval,
 		logLevel:        options.LogLevel,
 		shutdownTimeout: options.ShutdownTimeout,
-		client:          httputil.NewRetriableHTTPClient(httputil.WithMaxRetryCount(options.LogUploadRetryCount)).StandardClient(),
 		logFlushRate:    options.LogFlushRate,
 		logWriteTimeout: options.LogWriteTimeout,
 		skipTLSVerify:   options.SkipTLSVerify,
@@ -172,7 +170,6 @@ type FunctionSDK struct {
 	writeTimeout    time.Duration
 	healthInterval  time.Duration
 	logLevel        slog.Level
-	client          *http.Client
 	shutdownTimeout time.Duration
 	logFlushRate    time.Duration
 	logWriteTimeout time.Duration
