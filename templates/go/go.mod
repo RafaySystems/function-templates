@@ -2,10 +2,7 @@ module go-function-handler
 
 go 1.24.0
 
-require (
-	github.com/RafaySystems/envmgr-pkgs v0.0.0-20240307035059-182a1aad9088
-	github.com/RafaySystems/function-templates/sdk/go v0.0.0-20260512114444-e7e9fee01df7
-)
+require github.com/RafaySystems/function-templates/sdk/go v0.0.0-20261215043746-8000ad722fb7
 
 require (
 	github.com/hashicorp/go-cleanhttp v0.5.2 // indirect
