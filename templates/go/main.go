@@ -11,8 +11,6 @@ import (
 	"handler/function"
 
 	sdk "github.com/RafaySystems/function-templates/sdk/go"
-
-	"github.com/RafaySystems/envmgr-pkgs/signals"
 )
 
 const defaultTimeout = 10 * time.Second
@@ -35,7 +33,7 @@ func main() {
 		return
 	}
 
-	ctx := signals.SetupSignalHandler()
+	ctx := SetupSignalHandler()
 
 	functionSDK.Run(ctx)
 }
